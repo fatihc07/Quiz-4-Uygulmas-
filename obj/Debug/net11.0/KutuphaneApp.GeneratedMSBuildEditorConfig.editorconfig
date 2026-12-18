@@ -10,7 +10,7 @@ build_property.AvaloniaPropertyGeneratorIsEnabled = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
 build_property.AvaloniaMainPackageVersion = 12.2.1
 build_property.AvaloniaPreviewerNetCoreToolPath = /Users/fc07/.nuget/packages/avalonia/12.2.1/buildTransitive//../tools/net8.0/designer/Avalonia.Designer.HostApp.dll
-build_property.AvaloniaResourcePaths = /Users/fc07/Desktop/quiz 4/App.axaml,/Users/fc07/Desktop/quiz 4/MainWindow.axaml
+build_property.AvaloniaResourcePaths = /Users/fc07/Desktop/quiz 4/App.axaml,/Users/fc07/Desktop/quiz 4/MainWindow.axaml,/Users/fc07/Desktop/quiz 4/SplashWindow.axaml
 build_property.TargetFramework = net11.0
 build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v11.0
@@ -33,4 +33,7 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
 [/Users/fc07/Desktop/quiz 4/MainWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/fc07/Desktop/quiz 4/SplashWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

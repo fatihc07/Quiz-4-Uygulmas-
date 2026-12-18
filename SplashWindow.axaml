@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="KutuphaneApp.SplashWindow"
+        Title="Hoş Geldiniz"
+        Width="380" Height="220"
+        CanResize="False"
+        SystemDecorations="None"
+        WindowStartupLocation="CenterScreen"
+        Background="#1E3A8A">
+    <Border BorderBrush="#3B82F6" BorderThickness="2" CornerRadius="12" Padding="24">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12">
+            <Border Background="#2563EB" CornerRadius="12" Width="52" Height="52" Padding="10" HorizontalAlignment="Center">
+                <Path Data="M4,6 C4,4.895 4.895,4 6,4 L11,4 C12.105,4 13,4.895 13,6 L13,19 C13,18.448 12.552,18 12,18 L6,18 C4.895,18 4,18.895 4,20 Z M20,6 C20,4.895 19.105,4 18,4 L13,4 C12.105,4 11,4.895 11,6 L11,19 C11,18.448 11.448,18 12,18 L18,18 C19.105,18 20,18.895 20,20 Z"
+                      Fill="White"
+                      Stretch="Uniform" />
+            </Border>
+            <TextBlock Text="Hoş geldiniz"
+                       Foreground="White"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Kütüphane Kitap Yönetimi yükleniyor..."
+                       Foreground="#BFDBFE"
+                       FontSize="12"
+                       HorizontalAlignment="Center" />
+        </StackPanel>
+    </Border>
+</Window>

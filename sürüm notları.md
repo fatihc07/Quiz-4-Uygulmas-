@@ -1,7 +1,8 @@
 # Sürüm Notları
 
 ## Yapılan Güncellemeler
-- **Doğru Konum & Hava Durumu**: Hatalı sonuç veren `ip-api.com` yerine daha doğru konum sağlayan `ipwho.is` (ve macOS `CoreLocation` desteği) ile `open-meteo.com` üzerinden güncel şehir ve sıcaklık gösterimi eklendi.
+- **Karşılama Modülü**: Uygulama açılışında `"Hoş geldiniz"` mesajını gösteren ve 3 saniye sonra otomatik kapanarak ana forma (`MainWindow`) geçen `SplashWindow` eklendi.
+- **Doğru Konum & Hava Durumu**: `ipwho.is` (ve macOS `CoreLocation` desteği) ile `open-meteo.com` üzerinden güncel şehir ve sıcaklık gösterimi eklendi.
 - **Arka Plan Müziği**: Uygulama açıldığında otomatik olarak döngüde çalan yumuşak ambiyans müziği (`Assets/bgm.wav`) eklendi; pencere kapatıldığında müzik otomatik durdurulur.
 - **Logo Tasarımı**: Başlık alanına özel vektörel açık kitap logosu eklendi.
 - **Buton Renkleri**: `Ekle` (yeşil `#10B981`), `Ödünç Ver / İade Et` (kehribar `#F59E0B`) ve `Sil` (kırmızı `#EF4444`) butonları mavi arka planla uyumlu renklerle güncellendi.

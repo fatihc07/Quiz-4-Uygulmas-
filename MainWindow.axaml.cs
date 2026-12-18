@@ -1,5 +1,9 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using KutuphaneApp.Models;
@@ -9,11 +13,67 @@ namespace KutuphaneApp;
 public partial class MainWindow : Window
 {
     private readonly ObservableCollection<KutuphaneOgesi> _kitaplar = new();
+    private CancellationTokenSource? _muzikCts;
+    private Process? _muzikSureci;
 
     public MainWindow()
     {
         InitializeComponent();
         LstKitaplar.ItemsSource = _kitaplar;
+        ArkaPlanMuziginiBaslat();
+    }
+
+    private void ArkaPlanMuziginiBaslat()
+    {
+        string bgmYolu = Path.Combine(AppContext.BaseDirectory, "Assets", "bgm.wav");
+        if (!File.Exists(bgmYolu))
+            return;
+
+        _muzikCts = new CancellationTokenSource();
+        CancellationToken token = _muzikCts.Token;
+
+        Task.Run(async () =>
+        {
+            while (!token.IsCancellationRequested)
+            {
+                try
+                {
+                    var psi = new ProcessStartInfo("afplay", $"\"{bgmYolu}\"")
+                    {
+                        CreateNoWindow = true,
+                        UseShellExecute = false
+                    };
+                    _muzikSureci = Process.Start(psi);
+                    if (_muzikSureci != null)
+                    {
+                        await _muzikSureci.WaitForExitAsync(token);
+                    }
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+                catch
+                {
+                    break;
+                }
+            }
+        }, token);
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        _muzikCts?.Cancel();
+        try
+        {
+            if (_muzikSureci is { HasExited: false })
+                _muzikSureci.Kill();
+        }
+        catch
+        {
+            // Yoksay
+        }
+        base.OnClosed(e);
     }
 
     private void BtnEkle_Click(object? sender, RoutedEventArgs e)

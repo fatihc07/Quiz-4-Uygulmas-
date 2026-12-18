@@ -28,17 +28,70 @@ public partial class MainWindow : Window
         _ = HavaDurumunuYukleAsync();
     }
 
+    private async Task<(string sehir, double lat, double lon)?> MacOsKonumAlAsync()
+    {
+        string helperYolu = Path.Combine(AppContext.BaseDirectory, "Assets", "get_location");
+        if (!File.Exists(helperYolu))
+            return null;
+
+        try
+        {
+            var psi = new ProcessStartInfo(helperYolu)
+            {
+                RedirectStandardOutput = true,
+                CreateNoWindow = true,
+                UseShellExecute = false
+            };
+            using var proc = Process.Start(psi);
+            if (proc == null)
+                return null;
+
+            string cikti = (await proc.StandardOutput.ReadToEndAsync()).Trim();
+            await proc.WaitForExitAsync();
+
+            var parcalar = cikti.Split('|');
+            if (parcalar.Length == 3 &&
+                double.TryParse(parcalar[1], NumberStyles.Float, CultureInfo.InvariantCulture, out double lat) &&
+                double.TryParse(parcalar[2], NumberStyles.Float, CultureInfo.InvariantCulture, out double lon))
+            {
+                return (parcalar[0], lat, lon);
+            }
+        }
+        catch
+        {
+            // Yedek IP konumuna düş
+        }
+
+        return null;
+    }
+
     private async Task HavaDurumunuYukleAsync()
     {
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
 
-            string konumJson = await http.GetStringAsync("http://ip-api.com/json/?fields=city,lat,lon");
-            using var konumDoc = JsonDocument.Parse(konumJson);
-            string sehir = konumDoc.RootElement.GetProperty("city").GetString() ?? "Konum";
-            double lat = konumDoc.RootElement.GetProperty("lat").GetDouble();
-            double lon = konumDoc.RootElement.GetProperty("lon").GetDouble();
+            string sehir;
+            double lat;
+            double lon;
+
+            var macKonum = await MacOsKonumAlAsync();
+            if (macKonum is { } k)
+            {
+                sehir = k.sehir;
+                lat = k.lat;
+                lon = k.lon;
+            }
+            else
+            {
+                string konumJson = await http.GetStringAsync("https://ipwho.is/");
+                using var konumDoc = JsonDocument.Parse(konumJson);
+                sehir = konumDoc.RootElement.GetProperty("region").GetString()
+                    ?? konumDoc.RootElement.GetProperty("city").GetString()
+                    ?? "Konum";
+                lat = konumDoc.RootElement.GetProperty("latitude").GetDouble();
+                lon = konumDoc.RootElement.GetProperty("longitude").GetDouble();
+            }
 
             string url = string.Format(
                 CultureInfo.InvariantCulture,

@@ -90,3 +90,4 @@
 /Users/fc07/Desktop/quiz 4/obj/Debug/net11.0/ref/KutuphaneApp.dll
 /Users/fc07/Desktop/quiz 4/obj/Debug/net11.0/KutuphaneApp.sourcelink.json
 /Users/fc07/Desktop/quiz 4/bin/Debug/net11.0/Assets/bgm.wav
+/Users/fc07/Desktop/quiz 4/bin/Debug/net11.0/Assets/get_location

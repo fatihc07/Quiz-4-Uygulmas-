@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="KutuphaneApp.MainWindow"
+        Title="Kütüphane Kitap Yönetimi"
+        Width="560" Height="460"
+        MinWidth="460" MinHeight="380"
+        WindowStartupLocation="CenterScreen">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="20" RowSpacing="12">
+        <TextBlock Grid.Row="0"
+                   Text="Kütüphane Kitap Yönetimi"
+                   FontSize="20"
+                   FontWeight="Bold" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <TextBox x:Name="TxtKitapAdi"
+                     Grid.Column="0"
+                     Watermark="Kitap Adı" />
+            <TextBox x:Name="TxtYazarAdi"
+                     Grid.Column="1"
+                     Watermark="Yazar Adı" />
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+            <Button x:Name="BtnEkle"
+                    Content="Ekle"
+                    Click="BtnEkle_Click"
+                    Padding="16,8" />
+            <Button x:Name="BtnDurumDegistir"
+                    Content="Ödünç Ver / İade Et"
+                    Click="BtnDurumDegistir_Click"
+                    Padding="16,8" />
+            <Button x:Name="BtnSil"
+                    Content="Sil"
+                    Click="BtnSil_Click"
+                    Padding="16,8" />
+        </StackPanel>
+
+        <ListBox x:Name="LstKitaplar"
+                 Grid.Row="3"
+                 SelectionMode="Single" />
+
+        <Border x:Name="UyariKutusu"
+                Grid.Row="4"
+                IsVisible="False"
+                Background="#FFF3CD"
+                BorderBrush="#FFECB5"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="10,8">
+            <TextBlock x:Name="TxtUyari"
+                       Foreground="#664D03"
+                       TextWrapping="Wrap" />
+        </Border>
+    </Grid>
+</Window>

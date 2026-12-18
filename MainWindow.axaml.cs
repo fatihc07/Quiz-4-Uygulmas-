@@ -22,6 +22,7 @@ public partial class MainWindow : Window
     private readonly ObservableCollection<KutuphaneOgesi> _kitaplar = new();
     private readonly ObservableCollection<ApiKitapSonucu> _apiSonuclari = new();
     private CancellationTokenSource? _muzikCts;
+    private CancellationTokenSource? _aramaCts;
     private Process? _muzikSureci;
 
     public MainWindow()
@@ -260,20 +261,46 @@ public partial class MainWindow : Window
         TxtUyari.Text = string.Empty;
     }
 
+    private async void TxtApiArama_TextChanged(object? sender, TextChangedEventArgs e)
+    {
+        _aramaCts?.Cancel();
+        _aramaCts = new CancellationTokenSource();
+        CancellationToken token = _aramaCts.Token;
+
+        string sorgu = TxtApiArama.Text?.Trim() ?? string.Empty;
+        if (sorgu.Length < 2)
+        {
+            _apiSonuclari.Clear();
+            return;
+        }
+
+        try
+        {
+            await Task.Delay(350, token);
+            await OpenLibraryAraAsync(token);
+        }
+        catch (OperationCanceledException)
+        {
+            // Yeni tuş vuruşu geldi, önceki aramayı iptal et
+        }
+    }
+
     private void TxtApiArama_KeyDown(object? sender, KeyEventArgs e)
     {
         if (e.Key == Key.Enter)
         {
-            _ = OpenLibraryAraAsync();
+            _aramaCts?.Cancel();
+            _ = OpenLibraryAraAsync(CancellationToken.None);
         }
     }
 
     private void BtnApiAra_Click(object? sender, RoutedEventArgs e)
     {
-        _ = OpenLibraryAraAsync();
+        _aramaCts?.Cancel();
+        _ = OpenLibraryAraAsync(CancellationToken.None);
     }
 
-    private async Task OpenLibraryAraAsync()
+    private async Task OpenLibraryAraAsync(CancellationToken token)
     {
         UyariGizle();
         string sorgu = TxtApiArama.Text?.Trim() ?? string.Empty;
@@ -293,7 +320,7 @@ public partial class MainWindow : Window
             http.DefaultRequestHeaders.UserAgent.ParseAdd("KutuphaneApp/2.0 (iletisim@kutuphane.local)");
 
             string url = $"https://openlibrary.org/search.json?q={Uri.EscapeDataString(sorgu)}&limit=40";
-            string json = await http.GetStringAsync(url);
+            string json = await http.GetStringAsync(url, token);
 
             using var doc = JsonDocument.Parse(json);
             if (doc.RootElement.TryGetProperty("docs", out var docs))

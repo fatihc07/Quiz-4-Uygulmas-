@@ -41,6 +41,7 @@
             <TextBox x:Name="TxtApiArama"
                      Grid.Column="0"
                      Watermark="Open Library'de kitap veya yazar ara..."
+                     TextChanged="TxtApiArama_TextChanged"
                      KeyDown="TxtApiArama_KeyDown" />
             <Button x:Name="BtnApiAra"
                     Grid.Column="1"
@@ -52,8 +53,13 @@
                     Padding="18,8" />
         </Grid>
 
-        <!-- Spotify Tarzı Arama Sonuçları -->
-        <Border Grid.Row="2" Background="#0F172A" CornerRadius="10" Padding="8">
+        <!-- Spotify Tarzı Şeffaf Arama Sonuçları -->
+        <Border Grid.Row="2"
+                Background="#28000000"
+                BorderBrush="#40FFFFFF"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="8">
             <ListBox x:Name="LstApiSonuclari"
                      Background="Transparent"
                      SelectionMode="Single">

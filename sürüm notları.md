@@ -1,7 +1,7 @@
 # Sürüm Notları
 
 ## Yapılan Güncellemeler (v2.0)
-- **Open Library API & Spotify Tarzı Arama**: Ücretsiz Open Library API (`openlibrary.org/search.json`) entegre edildi. Aynı kitabın farklı baskılarının tekrar etmemesi için benzersiz (tekil) sonuç filtrelemesi eklendi. Spotify tarzı koyu tema arama sonuç listesinde kitap adı, yazar adı ve tek tıkla `+ Ekle` butonu yer alır.
+- **Open Library API & Anlık Şeffaf Arama**: Ücretsiz Open Library API (`openlibrary.org/search.json`) entegre edildi. Yazdıkça anlık (live) arama, benzersiz (tekil) sonuç filtrelemesi ve şeffaf cam görünümlü Spotify tarzı sonuç paneli eklendi.
 - **Karşılama Modülü**: Uygulama açılışında `"Hoş geldiniz"` mesajını gösteren ve 3 saniye sonra otomatik kapanarak ana forma (`MainWindow`) geçen `SplashWindow` eklendi.
 - **Doğru Konum & Hava Durumu**: `ipwho.is` (ve macOS `CoreLocation` desteği) ile `open-meteo.com` üzerinden güncel şehir ve sıcaklık gösterimi eklendi.
 - **Arka Plan Müziği**: Uygulama açıldığında otomatik olarak döngüde çalan yumuşak ambiyans müziği (`Assets/bgm.wav`) eklendi; pencere kapatıldığında müzik otomatik durdurulur.

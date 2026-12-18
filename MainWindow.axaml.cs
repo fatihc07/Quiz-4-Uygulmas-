@@ -1,11 +1,15 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
+using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using KutuphaneApp.Models;
 
 namespace KutuphaneApp;
@@ -21,6 +25,55 @@ public partial class MainWindow : Window
         InitializeComponent();
         LstKitaplar.ItemsSource = _kitaplar;
         ArkaPlanMuziginiBaslat();
+        _ = HavaDurumunuYukleAsync();
+    }
+
+    private async Task HavaDurumunuYukleAsync()
+    {
+        try
+        {
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
+
+            string konumJson = await http.GetStringAsync("http://ip-api.com/json/?fields=city,lat,lon");
+            using var konumDoc = JsonDocument.Parse(konumJson);
+            string sehir = konumDoc.RootElement.GetProperty("city").GetString() ?? "Konum";
+            double lat = konumDoc.RootElement.GetProperty("lat").GetDouble();
+            double lon = konumDoc.RootElement.GetProperty("lon").GetDouble();
+
+            string url = string.Format(
+                CultureInfo.InvariantCulture,
+                "https://api.open-meteo.com/v1/forecast?latitude={0}&longitude={1}&current_weather=true",
+                lat, lon);
+
+            string havaJson = await http.GetStringAsync(url);
+            using var havaDoc = JsonDocument.Parse(havaJson);
+            var current = havaDoc.RootElement.GetProperty("current_weather");
+            double sicaklik = current.GetProperty("temperature").GetDouble();
+            int kod = current.GetProperty("weathercode").GetInt32();
+
+            string durum = kod switch
+            {
+                0 => "Açık",
+                1 or 2 or 3 => "Parçalı Bulutlu",
+                45 or 48 => "Sisli",
+                51 or 53 or 55 or 61 or 63 or 65 => "Yağmurlu",
+                71 or 73 or 75 => "Karlı",
+                95 or 96 or 99 => "Fırtınalı",
+                _ => "Bulutlu"
+            };
+
+            await Dispatcher.UIThread.InvokeAsync(() =>
+            {
+                TxtHavaDurumu.Text = $"{sehir}: {sicaklik:0.#}°C · {durum}";
+            });
+        }
+        catch
+        {
+            await Dispatcher.UIThread.InvokeAsync(() =>
+            {
+                TxtHavaDurumu.Text = "Hava durumu alınamadı";
+            });
+        }
     }
 
     private void ArkaPlanMuziginiBaslat()

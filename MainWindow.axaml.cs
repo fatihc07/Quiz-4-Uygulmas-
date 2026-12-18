@@ -8,15 +8,19 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using KutuphaneApp.Models;
 
 namespace KutuphaneApp;
 
+public sealed record ApiKitapSonucu(string KitapAdi, string YazarAdi);
+
 public partial class MainWindow : Window
 {
     private readonly ObservableCollection<KutuphaneOgesi> _kitaplar = new();
+    private readonly ObservableCollection<ApiKitapSonucu> _apiSonuclari = new();
     private CancellationTokenSource? _muzikCts;
     private Process? _muzikSureci;
 
@@ -24,6 +28,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         LstKitaplar.ItemsSource = _kitaplar;
+        LstApiSonuclari.ItemsSource = _apiSonuclari;
         ArkaPlanMuziginiBaslat();
         _ = HavaDurumunuYukleAsync();
     }
@@ -253,5 +258,86 @@ public partial class MainWindow : Window
     {
         UyariKutusu.IsVisible = false;
         TxtUyari.Text = string.Empty;
+    }
+
+    private void TxtApiArama_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            _ = OpenLibraryAraAsync();
+        }
+    }
+
+    private void BtnApiAra_Click(object? sender, RoutedEventArgs e)
+    {
+        _ = OpenLibraryAraAsync();
+    }
+
+    private async Task OpenLibraryAraAsync()
+    {
+        UyariGizle();
+        string sorgu = TxtApiArama.Text?.Trim() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(sorgu))
+        {
+            UyariGoster("Aramak için bir kitap veya yazar adı girin.");
+            return;
+        }
+
+        BtnApiAra.IsEnabled = false;
+        BtnApiAra.Content = "Aranıyor...";
+        _apiSonuclari.Clear();
+
+        try
+        {
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("KutuphaneApp/2.0 (iletisim@kutuphane.local)");
+
+            string url = $"https://openlibrary.org/search.json?q={Uri.EscapeDataString(sorgu)}&limit=15";
+            string json = await http.GetStringAsync(url);
+
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.TryGetProperty("docs", out var docs))
+            {
+                foreach (var item in docs.EnumerateArray())
+                {
+                    string baslik = item.TryGetProperty("title", out var t) ? t.GetString() ?? "" : "";
+                    if (string.IsNullOrWhiteSpace(baslik))
+                        continue;
+
+                    string yazar = "Bilinmeyen Yazar";
+                    if (item.TryGetProperty("author_name", out var authors) &&
+                        authors.ValueKind == JsonValueKind.Array &&
+                        authors.GetArrayLength() > 0)
+                    {
+                        yazar = authors[0].GetString() ?? yazar;
+                    }
+
+                    _apiSonuclari.Add(new ApiKitapSonucu(baslik, yazar));
+                }
+            }
+
+            if (_apiSonuclari.Count == 0)
+            {
+                UyariGoster("Aramanızla eşleşen kitap bulunamadı.");
+            }
+        }
+        catch
+        {
+            UyariGoster("Open Library API'ye bağlanırken bir hata oluştu.");
+        }
+        finally
+        {
+            BtnApiAra.IsEnabled = true;
+            BtnApiAra.Content = "Ara";
+        }
+    }
+
+    private void BtnApiSonucEkle_Click(object? sender, RoutedEventArgs e)
+    {
+        UyariGizle();
+        if (sender is Button { Tag: ApiKitapSonucu sonuc })
+        {
+            _kitaplar.Add(new Kitap(sonuc.KitapAdi, sonuc.YazarAdi));
+        }
     }
 }

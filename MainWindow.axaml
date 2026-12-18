@@ -1,15 +1,16 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:KutuphaneApp"
         x:Class="KutuphaneApp.MainWindow"
-        Title="Kütüphane Kitap Yönetimi"
-        Width="560" Height="460"
-        MinWidth="460" MinHeight="380"
+        Title="Kütüphane Kitap Yönetimi v2.0"
+        Width="680" Height="620"
+        MinWidth="540" MinHeight="500"
         Background="#1E3A8A"
         WindowStartupLocation="CenterScreen">
-    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="20" RowSpacing="12">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,*,Auto" Margin="20" RowSpacing="10">
+        <!-- Üst Başlık & Hava Durumu -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" VerticalAlignment="Center">
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                <!-- Özel Vektör Kitap Logosu -->
                 <Border Background="#2563EB" CornerRadius="10" Width="40" Height="40" Padding="8">
                     <Path Data="M4,6 C4,4.895 4.895,4 6,4 L11,4 C12.105,4 13,4.895 13,6 L13,19 C13,18.448 12.552,18 12,18 L6,18 C4.895,18 4,18.895 4,20 Z M20,6 C20,4.895 19.105,4 18,4 L13,4 C12.105,4 11,4.895 11,6 L11,19 C11,18.448 11.448,18 12,18 L18,18 C19.105,18 20,18.895 20,20 Z"
                           Fill="White"
@@ -35,7 +36,59 @@
             </Border>
         </Grid>
 
-        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+        <!-- Spotify Tarzı Open Library Arama Çubuğu -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBox x:Name="TxtApiArama"
+                     Grid.Column="0"
+                     Watermark="Open Library'de kitap veya yazar ara..."
+                     KeyDown="TxtApiArama_KeyDown" />
+            <Button x:Name="BtnApiAra"
+                    Grid.Column="1"
+                    Content="Ara"
+                    Click="BtnApiAra_Click"
+                    Background="#1DB954"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Padding="18,8" />
+        </Grid>
+
+        <!-- Spotify Tarzı Arama Sonuçları -->
+        <Border Grid.Row="2" Background="#0F172A" CornerRadius="10" Padding="8">
+            <ListBox x:Name="LstApiSonuclari"
+                     Background="Transparent"
+                     SelectionMode="Single">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:ApiKitapSonucu">
+                        <Grid ColumnDefinitions="*,Auto" Margin="4,4">
+                            <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding KitapAdi}"
+                                           Foreground="White"
+                                           FontSize="14"
+                                           FontWeight="Bold"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding YazarAdi}"
+                                           Foreground="#94A3B8"
+                                           FontSize="12"
+                                           TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="1"
+                                    Content="+ Ekle"
+                                    Click="BtnApiSonucEkle_Click"
+                                    Tag="{Binding}"
+                                    Background="#1DB954"
+                                    Foreground="White"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Padding="12,6"
+                                    VerticalAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <!-- Manuel Kitap Ekleme -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="10">
             <TextBox x:Name="TxtKitapAdi"
                      Grid.Column="0"
                      Watermark="Kitap Adı" />
@@ -44,7 +97,7 @@
                      Watermark="Yazar Adı" />
         </Grid>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="10">
             <Button x:Name="BtnEkle"
                     Content="Ekle"
                     Click="BtnEkle_Click"
@@ -68,12 +121,14 @@
                     Padding="16,8" />
         </StackPanel>
 
+        <!-- Kütüphane Listesi -->
         <ListBox x:Name="LstKitaplar"
-                 Grid.Row="3"
+                 Grid.Row="5"
                  SelectionMode="Single" />
 
+        <!-- Uyarı Kutusu -->
         <Border x:Name="UyariKutusu"
-                Grid.Row="4"
+                Grid.Row="6"
                 IsVisible="False"
                 Background="#FFF3CD"
                 BorderBrush="#FFECB5"

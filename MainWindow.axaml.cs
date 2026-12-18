@@ -292,15 +292,17 @@ public partial class MainWindow : Window
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
             http.DefaultRequestHeaders.UserAgent.ParseAdd("KutuphaneApp/2.0 (iletisim@kutuphane.local)");
 
-            string url = $"https://openlibrary.org/search.json?q={Uri.EscapeDataString(sorgu)}&limit=15";
+            string url = $"https://openlibrary.org/search.json?q={Uri.EscapeDataString(sorgu)}&limit=40";
             string json = await http.GetStringAsync(url);
 
             using var doc = JsonDocument.Parse(json);
             if (doc.RootElement.TryGetProperty("docs", out var docs))
             {
+                var gorulenler = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
                 foreach (var item in docs.EnumerateArray())
                 {
-                    string baslik = item.TryGetProperty("title", out var t) ? t.GetString() ?? "" : "";
+                    string baslik = item.TryGetProperty("title", out var t) ? t.GetString()?.Trim() ?? "" : "";
                     if (string.IsNullOrWhiteSpace(baslik))
                         continue;
 
@@ -309,10 +311,16 @@ public partial class MainWindow : Window
                         authors.ValueKind == JsonValueKind.Array &&
                         authors.GetArrayLength() > 0)
                     {
-                        yazar = authors[0].GetString() ?? yazar;
+                        yazar = authors[0].GetString()?.Trim() ?? yazar;
                     }
 
+                    string anahtar = $"{baslik}|{yazar}";
+                    if (!gorulenler.Add(anahtar))
+                        continue;
+
                     _apiSonuclari.Add(new ApiKitapSonucu(baslik, yazar));
+                    if (_apiSonuclari.Count >= 15)
+                        break;
                 }
             }
 

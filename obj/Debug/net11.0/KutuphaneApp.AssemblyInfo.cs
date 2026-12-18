@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KutuphaneApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e684cfb23f88d7807a6b173def666f697edd5d22")]
 [assembly: System.Reflection.AssemblyProductAttribute("KutuphaneApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KutuphaneApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

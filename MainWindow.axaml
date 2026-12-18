@@ -4,12 +4,22 @@
         Title="Kütüphane Kitap Yönetimi"
         Width="560" Height="460"
         MinWidth="460" MinHeight="380"
+        Background="#1E3A8A"
         WindowStartupLocation="CenterScreen">
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="20" RowSpacing="12">
-        <TextBlock Grid.Row="0"
-                   Text="Kütüphane Kitap Yönetimi"
-                   FontSize="20"
-                   FontWeight="Bold" />
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <!-- Özel Vektör Kitap Logosu -->
+            <Border Background="#2563EB" CornerRadius="10" Width="40" Height="40" Padding="8">
+                <Path Data="M4,6 C4,4.895 4.895,4 6,4 L11,4 C12.105,4 13,4.895 13,6 L13,19 C13,18.448 12.552,18 12,18 L6,18 C4.895,18 4,18.895 4,20 Z M20,6 C20,4.895 19.105,4 18,4 L13,4 C12.105,4 11,4.895 11,6 L11,19 C11,18.448 11.448,18 12,18 L18,18 C19.105,18 20,18.895 20,20 Z"
+                      Fill="White"
+                      Stretch="Uniform" />
+            </Border>
+            <TextBlock Text="Kütüphane Kitap Yönetimi"
+                       Foreground="White"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center" />
+        </StackPanel>
 
         <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
             <TextBox x:Name="TxtKitapAdi"
@@ -24,14 +34,23 @@
             <Button x:Name="BtnEkle"
                     Content="Ekle"
                     Click="BtnEkle_Click"
+                    Background="#10B981"
+                    Foreground="White"
+                    FontWeight="SemiBold"
                     Padding="16,8" />
             <Button x:Name="BtnDurumDegistir"
                     Content="Ödünç Ver / İade Et"
                     Click="BtnDurumDegistir_Click"
+                    Background="#F59E0B"
+                    Foreground="White"
+                    FontWeight="SemiBold"
                     Padding="16,8" />
             <Button x:Name="BtnSil"
                     Content="Sil"
                     Click="BtnSil_Click"
+                    Background="#EF4444"
+                    Foreground="White"
+                    FontWeight="SemiBold"
                     Padding="16,8" />
         </StackPanel>
 
